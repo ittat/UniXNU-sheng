@@ -1,0 +1,14 @@
+name: unikeys
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build UniKeys
+        run: sh tools/unikeys/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UniKeys
+          path: UniKeys.zip
